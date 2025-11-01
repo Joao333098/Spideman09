@@ -22,7 +22,7 @@ function displayItems(items) {
     container.innerHTML = '';
     
     if (items.length === 0) {
-        container.innerHTML = '<p style="text-align: center; grid-column: 1/-1; font-size: 1.5rem; color: #1E90FF;">Nenhum item no estoque. Adicione um item!</p>';
+        container.innerHTML = '<p style="text-align: center; grid-column: 1/-1; font-size: 1.5rem; color: #0066cc; text-shadow: 0 0 10px rgba(0, 102, 204, 0.8);">Nenhum item no estoque. Adicione um item!</p>';
         return;
     }
     
@@ -30,13 +30,10 @@ function displayItems(items) {
         const itemDiv = document.createElement('div');
         itemDiv.className = 'stock-item';
         
-        const isUrl = item.icon.startsWith('http');
-        const iconHtml = isUrl 
-            ? `<img src="${item.icon}" alt="${item.name}">` 
-            : item.icon;
-        
         itemDiv.innerHTML = `
-            <div class="item-icon">${iconHtml}</div>
+            <div class="item-icon">
+                <img src="${item.icon}" alt="${item.name}" onerror="this.src='https://i.imgur.com/9xQfZhN.png'">
+            </div>
             <div class="item-content">
                 <span class="item-name">${item.name}</span>
                 <span class="item-arrow">→</span>

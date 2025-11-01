@@ -12,8 +12,15 @@
     <div class="web-overlay"></div>
     
     <header>
-        <h1 class="main-title typing-animation">🕷️ MIRAGEM STOCK 🕸️</h1>
-        <button class="add-btn" onclick="openModal()">🕷️ ADICIONAR ITEM</button>
+        <div class="title-container">
+            <img src="https://i.imgur.com/9xQfZhN.png" alt="Spider" class="spider-icon left">
+            <h1 class="main-title">MIRAGEM STOCK</h1>
+            <img src="https://i.imgur.com/9xQfZhN.png" alt="Spider" class="spider-icon right">
+        </div>
+        <button class="add-btn" onclick="openModal()">
+            <img src="https://i.imgur.com/kF8p0zX.png" alt="Web" class="btn-icon">
+            ADICIONAR ITEM
+        </button>
     </header>
 
     <main class="stock-container" id="stockContainer">
@@ -22,7 +29,9 @@
 
     <footer>
         <div class="reset-info">
-            <span>🕸️ RESET ÀS <span id="resetTimeDisplay">11:00</span> 🕷️</span>
+            <img src="https://i.imgur.com/kF8p0zX.png" alt="Web" class="web-icon">
+            <span>RESET ÀS <span id="resetTimeDisplay">11:00</span></span>
+            <img src="https://i.imgur.com/9xQfZhN.png" alt="Spider" class="spider-icon-small">
             <button class="edit-time-btn" onclick="editResetTime()">✏️</button>
         </div>
     </footer>
@@ -36,10 +45,10 @@
                 <input type="hidden" id="itemId">
                 
                 <div class="form-group">
-                    <label>ÍCONE (Emoji ou URL da Imagem)</label>
-                    <input type="text" id="itemIcon" placeholder="💥 ou https://cdn-icons-png.flaticon.com/512/..." required>
-                    <small style="color: #1E90FF; font-size: 0.85rem; margin-top: 0.3rem; display: block;">
-                        Use emojis ou URLs de: Flaticon, Icons8, Noun Project, etc.
+                    <label>ÍCONE (URL da Imagem)</label>
+                    <input type="text" id="itemIcon" placeholder="https://i.imgur.com/exemplo.png" required>
+                    <small style="color: #0066cc; font-size: 0.85rem; margin-top: 0.3rem; display: block;">
+                        Cole a URL de uma imagem (PNG/SVG) do Google Imagens, Imgur, etc.
                     </small>
                 </div>
 

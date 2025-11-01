@@ -14,7 +14,7 @@ body {
     overflow-x: hidden;
 }
 
-/* Fundo temático Homem-Aranha */
+/* Fundo temático Homem-Aranha com imagens de HQ */
 body::before {
     content: '';
     position: fixed;
@@ -23,9 +23,11 @@ body::before {
     width: 100%;
     height: 100%;
     background: 
-        linear-gradient(135deg, #c41e3a 0%, #0066cc 50%, #1a1a1a 100%),
-        radial-gradient(circle at 20% 80%, rgba(196, 30, 58, 0.3) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(0, 102, 204, 0.3) 0%, transparent 50%);
+        linear-gradient(135deg, rgba(196, 30, 58, 0.9) 0%, rgba(0, 102, 204, 0.9) 50%, rgba(26, 26, 26, 0.95) 100%),
+        url('https://i.imgur.com/Xqb3kZm.jpg');
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
     z-index: -1;
 }
 
@@ -58,29 +60,65 @@ header {
     z-index: 1;
 }
 
+.title-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.spider-icon {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(196, 30, 58, 0.8));
+    animation: spiderFloat 3s ease-in-out infinite;
+}
+
+.spider-icon.left {
+    animation-delay: 0s;
+}
+
+.spider-icon.right {
+    animation-delay: 1.5s;
+    transform: scaleX(-1);
+}
+
+@keyframes spiderFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
 .main-title {
     font-size: 3.5rem;
     font-weight: 900;
-    letter-spacing: 8px;
+    letter-spacing: 12px;
     text-transform: uppercase;
-    background: linear-gradient(90deg, #FF1E1E, #0066cc, #FF1E1E);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-shadow: 0 0 30px rgba(255, 30, 30, 0.5);
-    animation: titleGlow 3s ease-in-out infinite, gradientShift 5s linear infinite;
-    filter: drop-shadow(0 0 20px rgba(196, 30, 58, 0.8));
+    color: #FFFFFF;
+    text-shadow: 
+        0 0 10px rgba(196, 30, 58, 1),
+        0 0 20px rgba(196, 30, 58, 0.8),
+        0 0 30px rgba(0, 102, 204, 0.6),
+        3px 3px 0px rgba(0, 0, 0, 0.8);
+    animation: titlePulse 3s ease-in-out infinite;
 }
 
-@keyframes titleGlow {
-    0%, 100% { filter: drop-shadow(0 0 20px rgba(196, 30, 58, 0.8)); }
-    50% { filter: drop-shadow(0 0 40px rgba(0, 102, 204, 1)); }
-}
-
-@keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
+@keyframes titlePulse {
+    0%, 100% { 
+        text-shadow: 
+            0 0 10px rgba(196, 30, 58, 1),
+            0 0 20px rgba(196, 30, 58, 0.8),
+            0 0 30px rgba(0, 102, 204, 0.6),
+            3px 3px 0px rgba(0, 0, 0, 0.8);
+    }
+    50% { 
+        text-shadow: 
+            0 0 20px rgba(0, 102, 204, 1),
+            0 0 30px rgba(0, 102, 204, 0.9),
+            0 0 40px rgba(196, 30, 58, 0.6),
+            3px 3px 0px rgba(0, 0, 0, 0.8);
+    }
 }
 
 .add-btn {
@@ -96,6 +134,15 @@ header {
     border-radius: 8px;
     transition: all 0.3s ease;
     box-shadow: 0 0 20px rgba(196, 30, 58, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.btn-icon {
+    width: 24px;
+    height: 24px;
+    filter: drop-shadow(0 0 5px rgba(196, 30, 58, 0.6));
 }
 
 .add-btn:hover {
@@ -268,6 +315,12 @@ footer {
     border-radius: 10px;
     animation: resetBlink 2s ease-in-out infinite;
     box-shadow: 0 0 20px rgba(196, 30, 58, 0.4);
+}
+
+.web-icon, .spider-icon-small {
+    width: 30px;
+    height: 30px;
+    filter: drop-shadow(0 0 10px rgba(196, 30, 58, 0.6));
 }
 
 @keyframes resetBlink {
