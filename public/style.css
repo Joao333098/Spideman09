@@ -6,7 +6,7 @@
 }
 
 body {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Bebas Neue', 'Righteous', sans-serif;
     background: #0d0d0d;
     color: #FFFFFF;
     min-height: 100vh;
@@ -23,12 +23,20 @@ body::before {
     width: 100%;
     height: 100%;
     background: 
-        linear-gradient(135deg, rgba(196, 30, 58, 0.9) 0%, rgba(0, 102, 204, 0.9) 50%, rgba(26, 26, 26, 0.95) 100%),
+        radial-gradient(ellipse at top, rgba(196, 30, 58, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom, rgba(0, 102, 204, 0.4) 0%, transparent 50%),
+        linear-gradient(135deg, rgba(196, 30, 58, 0.85) 0%, rgba(0, 102, 204, 0.85) 50%, rgba(26, 26, 26, 0.95) 100%),
         url('https://i.imgur.com/Xqb3kZm.jpg');
     background-size: cover;
     background-position: center;
-    background-blend-mode: multiply;
+    background-blend-mode: screen, screen, multiply, normal;
     z-index: -1;
+    animation: backgroundPulse 8s ease-in-out infinite;
+}
+
+@keyframes backgroundPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.95; }
 }
 
 /* Teia de aranha animada no fundo */
@@ -91,22 +99,26 @@ header {
 }
 
 .main-title {
-    font-family: 'Bangers', cursive;
-    font-size: 4rem;
+    font-family: 'Black Ops One', 'Bungee Shade', cursive;
+    font-size: 4.5rem;
     font-weight: 400;
-    letter-spacing: 8px;
+    letter-spacing: 10px;
     text-transform: uppercase;
     color: #FF0000;
     text-shadow: 
-        -3px -3px 0 #000,
-        3px -3px 0 #000,
-        -3px 3px 0 #000,
-        3px 3px 0 #000,
-        0 0 15px rgba(196, 30, 58, 1),
-        0 0 30px rgba(196, 30, 58, 0.8),
-        0 0 45px rgba(0, 102, 204, 0.6);
+        -4px -4px 0 #000,
+        4px -4px 0 #000,
+        -4px 4px 0 #000,
+        4px 4px 0 #000,
+        -2px -2px 0 #FFF,
+        2px -2px 0 #FFF,
+        -2px 2px 0 #FFF,
+        2px 2px 0 #FFF,
+        0 0 20px rgba(196, 30, 58, 1),
+        0 0 40px rgba(196, 30, 58, 0.9),
+        0 0 60px rgba(0, 102, 204, 0.7);
     animation: titlePulse 3s ease-in-out infinite;
-    transform: skew(-5deg);
+    transform: skew(-3deg);
     position: relative;
 }
 
@@ -159,9 +171,9 @@ header {
     background: linear-gradient(135deg, rgba(196, 30, 58, 0.3), rgba(0, 102, 204, 0.3));
     border: 2px solid #c41e3a;
     color: #FFFFFF;
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Russo One', 'Bebas Neue', sans-serif;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 1.1rem;
     cursor: pointer;
     border-radius: 8px;
     transition: all 0.3s ease;
@@ -169,6 +181,7 @@ header {
     display: inline-flex;
     align-items: center;
     gap: 0.8rem;
+    letter-spacing: 2px;
 }
 
 .btn-icon {
@@ -196,16 +209,18 @@ header {
 }
 
 .stock-item {
-    background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(0, 102, 204, 0.1));
-    border: 2px solid #c41e3a;
+    background: linear-gradient(135deg, rgba(196, 30, 58, 0.15), rgba(0, 102, 204, 0.15));
+    border: 3px solid #c41e3a;
     border-radius: 15px;
     padding: 2rem;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(15px);
     position: relative;
     overflow: hidden;
     transition: all 0.3s ease;
     animation: fadeIn 0.5s ease;
-    box-shadow: 0 5px 20px rgba(196, 30, 58, 0.3);
+    box-shadow: 
+        0 5px 20px rgba(196, 30, 58, 0.4),
+        inset 0 0 20px rgba(0, 102, 204, 0.1);
 }
 
 @keyframes fadeIn {
@@ -228,9 +243,10 @@ header {
 .stock-item:hover {
     border-color: #0066cc;
     box-shadow: 
-        0 0 30px rgba(196, 30, 58, 0.6),
-        0 0 50px rgba(0, 102, 204, 0.5);
-    transform: translateY(-5px);
+        0 0 30px rgba(196, 30, 58, 0.7),
+        0 0 50px rgba(0, 102, 204, 0.6),
+        inset 0 0 30px rgba(255, 255, 255, 0.1);
+    transform: translateY(-8px) scale(1.02);
 }
 
 .stock-item:hover::before {
@@ -267,14 +283,20 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: 'Rajdhani', sans-serif;
+    font-family: 'Permanent Marker', 'Righteous', sans-serif;
     font-size: 1.3rem;
 }
 
 .item-name {
     font-weight: 700;
     color: #FFFFFF;
-    text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+    text-shadow: 
+        -2px -2px 0 #000,
+        2px -2px 0 #000,
+        -2px 2px 0 #000,
+        2px 2px 0 #000,
+        0 0 10px rgba(196, 30, 58, 0.5);
+    letter-spacing: 1px;
 }
 
 .item-arrow {
@@ -284,9 +306,15 @@ header {
 }
 
 .item-price {
-    color: #c41e3a;
+    color: #FFD700;
     font-weight: 700;
-    text-shadow: 0 0 10px rgba(196, 30, 58, 0.7);
+    font-family: 'Russo One', sans-serif;
+    text-shadow: 
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000,
+        0 0 15px rgba(255, 215, 0, 0.9);
 }
 
 .item-actions {
@@ -298,14 +326,16 @@ header {
 
 .edit-btn, .delete-btn {
     padding: 0.5rem 1.5rem;
-    border: 1px solid;
+    border: 2px solid;
     background: transparent;
     color: #FFFFFF;
-    font-family: 'Rajdhani', sans-serif;
+    font-family: 'Russo One', 'Bebas Neue', sans-serif;
     font-weight: 600;
     cursor: pointer;
     border-radius: 5px;
     transition: all 0.3s ease;
+    letter-spacing: 1px;
+    font-size: 0.95rem;
 }
 
 .edit-btn {
@@ -338,7 +368,7 @@ footer {
     display: inline-flex;
     align-items: center;
     gap: 1rem;
-    font-family: 'Rajdhani', sans-serif;
+    font-family: 'Russo One', 'Bebas Neue', sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
     padding: 1rem 2rem;
@@ -347,6 +377,7 @@ footer {
     border-radius: 10px;
     animation: resetBlink 2s ease-in-out infinite;
     box-shadow: 0 0 20px rgba(196, 30, 58, 0.4);
+    letter-spacing: 2px;
 }
 
 .web-icon, .spider-icon-small {
@@ -395,15 +426,18 @@ footer {
 }
 
 .modal-content {
-    background: linear-gradient(135deg, rgba(196, 30, 58, 0.15), rgba(0, 102, 204, 0.15));
-    backdrop-filter: blur(15px);
+    background: linear-gradient(135deg, rgba(196, 30, 58, 0.2), rgba(0, 102, 204, 0.2));
+    backdrop-filter: blur(20px);
     margin: 5% auto;
     padding: 2rem;
-    border: 2px solid #c41e3a;
+    border: 3px solid #c41e3a;
     border-radius: 15px;
     width: 90%;
     max-width: 500px;
-    box-shadow: 0 0 50px rgba(196, 30, 58, 0.6), 0 0 80px rgba(0, 102, 204, 0.4);
+    box-shadow: 
+        0 0 50px rgba(196, 30, 58, 0.7), 
+        0 0 80px rgba(0, 102, 204, 0.5),
+        inset 0 0 30px rgba(0, 0, 0, 0.3);
     animation: modalSlide 0.3s ease;
 }
 
@@ -429,11 +463,19 @@ footer {
 }
 
 #modalTitle {
-    font-size: 1.8rem;
+    font-family: 'Russo One', sans-serif;
+    font-size: 2rem;
     margin-bottom: 1.5rem;
-    color: #0066cc;
+    color: #FF0000;
     text-align: center;
-    text-shadow: 0 0 15px rgba(0, 102, 204, 0.8);
+    letter-spacing: 3px;
+    text-shadow: 
+        -2px -2px 0 #000,
+        2px -2px 0 #000,
+        -2px 2px 0 #000,
+        2px 2px 0 #000,
+        0 0 20px rgba(196, 30, 58, 1),
+        0 0 35px rgba(0, 102, 204, 0.8);
 }
 
 .form-group {
@@ -443,9 +485,11 @@ footer {
 .form-group label {
     display: block;
     margin-bottom: 0.5rem;
-    font-family: 'Rajdhani', sans-serif;
+    font-family: 'Bebas Neue', sans-serif;
     font-weight: 600;
+    font-size: 1.1rem;
     color: #FFFFFF;
+    letter-spacing: 2px;
     text-shadow: 0 0 8px rgba(196, 30, 58, 0.4);
 }
 
@@ -453,11 +497,12 @@ footer {
     width: 100%;
     padding: 0.8rem;
     background: rgba(0, 0, 0, 0.4);
-    border: 1px solid #0066cc;
+    border: 2px solid #0066cc;
     border-radius: 5px;
     color: #FFFFFF;
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
     transition: all 0.3s ease;
 }
 
@@ -480,8 +525,10 @@ footer {
     border: 2px solid;
     background: transparent;
     color: #FFFFFF;
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Russo One', sans-serif;
     font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
     cursor: pointer;
     border-radius: 8px;
     transition: all 0.3s ease;
@@ -505,6 +552,37 @@ footer {
 .cancel-btn:hover {
     background: #c41e3a;
     box-shadow: 0 0 25px rgba(196, 30, 58, 0.8);
+}
+
+.upload-method-btn {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: 2px solid #0066cc;
+    background: transparent;
+    color: #FFFFFF;
+    font-family: 'Russo One', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.upload-method-btn.active {
+    background: #0066cc;
+    box-shadow: 0 0 15px rgba(0, 102, 204, 0.7);
+}
+
+.upload-method-btn:hover {
+    box-shadow: 0 0 20px rgba(0, 102, 204, 0.8);
+}
+
+#imagePreview img {
+    max-width: 150px;
+    max-height: 150px;
+    border: 2px solid #c41e3a;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(196, 30, 58, 0.5);
 }
 
 @media (max-width: 768px) {

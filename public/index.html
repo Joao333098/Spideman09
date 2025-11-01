@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🕸️ MIRAGEM STOCK</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Bangers&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Bungee+Shade&family=Russo+One&family=Permanent+Marker&family=Bangers&family=Righteous&family=Black+Ops+One&family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="web-overlay"></div>
@@ -45,11 +45,30 @@
                 <input type="hidden" id="itemId">
                 
                 <div class="form-group">
-                    <label>ÍCONE (URL da Imagem)</label>
-                    <input type="text" id="itemIcon" placeholder="https://i.imgur.com/exemplo.png" required>
-                    <small style="color: #0066cc; font-size: 0.85rem; margin-top: 0.3rem; display: block;">
-                        Cole a URL de uma imagem (PNG/SVG) do Google Imagens, Imgur, etc.
-                    </small>
+                    <label>ÍCONE</label>
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <button type="button" class="upload-method-btn active" onclick="setUploadMethod('url')" id="urlMethodBtn">
+                            🔗 URL
+                        </button>
+                        <button type="button" class="upload-method-btn" onclick="setUploadMethod('file')" id="fileMethodBtn">
+                            📁 FAZER UPLOAD
+                        </button>
+                    </div>
+                    
+                    <div id="urlInputContainer">
+                        <input type="text" id="itemIcon" placeholder="https://i.imgur.com/exemplo.png">
+                        <small style="color: #0066cc; font-size: 0.85rem; margin-top: 0.3rem; display: block;">
+                            Cole a URL de uma imagem do Google, Imgur, etc.
+                        </small>
+                    </div>
+                    
+                    <div id="fileInputContainer" style="display: none;">
+                        <input type="file" id="itemImageFile" accept="image/*" style="display: block; width: 100%; padding: 0.8rem; background: rgba(0, 0, 0, 0.4); border: 2px solid #0066cc; border-radius: 5px; color: #FFFFFF; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; cursor: pointer;">
+                        <small style="color: #0066cc; font-size: 0.85rem; margin-top: 0.3rem; display: block;">
+                            Faça upload de uma imagem do seu computador (max 5MB)
+                        </small>
+                        <div id="imagePreview" style="margin-top: 1rem; text-align: center;"></div>
+                    </div>
                 </div>
 
                 <div class="form-group">

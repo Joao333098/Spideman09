@@ -1,11 +1,56 @@
 
 let editingItemId = null;
+let uploadMethod = 'url';
 
 // Load items on page load
 window.addEventListener('DOMContentLoaded', () => {
     loadItems();
     loadResetTime();
+    
+    const fileInput = document.getElementById('itemImageFile');
+    if (fileInput) {
+        fileInput.addEventListener('change', previewImage);
+    }
 });
+
+function setUploadMethod(method) {
+    uploadMethod = method;
+    const urlContainer = document.getElementById('urlInputContainer');
+    const fileContainer = document.getElementById('fileInputContainer');
+    const urlBtn = document.getElementById('urlMethodBtn');
+    const fileBtn = document.getElementById('fileMethodBtn');
+    
+    if (method === 'url') {
+        urlContainer.style.display = 'block';
+        fileContainer.style.display = 'none';
+        urlBtn.classList.add('active');
+        fileBtn.classList.remove('active');
+        document.getElementById('itemIcon').required = true;
+        document.getElementById('itemImageFile').required = false;
+    } else {
+        urlContainer.style.display = 'none';
+        fileContainer.style.display = 'block';
+        urlBtn.classList.remove('active');
+        fileBtn.classList.add('active');
+        document.getElementById('itemIcon').required = false;
+        document.getElementById('itemImageFile').required = true;
+    }
+}
+
+function previewImage(event) {
+    const preview = document.getElementById('imagePreview');
+    const file = event.target.files[0];
+    
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+        };
+        reader.readAsDataURL(file);
+    } else {
+        preview.innerHTML = '';
+    }
+}
 
 async function loadItems() {
     try {
@@ -54,6 +99,8 @@ function openModal() {
     document.getElementById('modalTitle').textContent = 'ADICIONAR ITEM';
     document.getElementById('itemForm').reset();
     document.getElementById('itemId').value = '';
+    document.getElementById('imagePreview').innerHTML = '';
+    setUploadMethod('url');
     document.getElementById('itemModal').style.display = 'block';
 }
 
@@ -74,6 +121,8 @@ async function editItem(id) {
             document.getElementById('itemIcon').value = item.icon;
             document.getElementById('itemName').value = item.name;
             document.getElementById('itemPrice').value = item.price;
+            document.getElementById('imagePreview').innerHTML = '';
+            setUploadMethod('url');
             document.getElementById('itemModal').style.display = 'block';
         }
     } catch (error) {
@@ -86,23 +135,51 @@ async function saveItem(event) {
     event.preventDefault();
     
     const id = document.getElementById('itemId').value;
-    const icon = document.getElementById('itemIcon').value;
     const name = document.getElementById('itemName').value;
     const price = document.getElementById('itemPrice').value;
-    
-    const itemData = { name, icon, price };
+    let icon = '';
     
     try {
+        if (uploadMethod === 'file') {
+            const fileInput = document.getElementById('itemImageFile');
+            if (fileInput.files.length > 0) {
+                const formData = new FormData();
+                formData.append('image', fileInput.files[0]);
+                
+                const uploadResponse = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!uploadResponse.ok) {
+                    alert('Erro ao fazer upload da imagem');
+                    return;
+                }
+                
+                const uploadResult = await uploadResponse.json();
+                icon = uploadResult.imageUrl;
+            } else {
+                alert('Por favor, selecione uma imagem');
+                return;
+            }
+        } else {
+            icon = document.getElementById('itemIcon').value;
+            if (!icon) {
+                alert('Por favor, informe a URL da imagem');
+                return;
+            }
+        }
+        
+        const itemData = { name, icon, price };
+        
         let response;
         if (id) {
-            // Update existing item
             response = await fetch(`/api/items/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(itemData)
             });
         } else {
-            // Create new item
             response = await fetch('/api/items', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
