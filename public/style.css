@@ -24,7 +24,7 @@ body::before {
     height: 100%;
     background: 
         linear-gradient(135deg, rgba(13, 13, 13, 0.7) 0%, rgba(13, 13, 13, 0.85) 100%),
-        url('https://cdn.discordapp.com/attachments/1377796062223269998/1434322411817533481/IMG_3574.jpg?ex=6907e857&is=690696d7&hm=59c3eae0313c622b8cb52f1c1fdfa9594ab07d07cba4d4fd9cda1ffafdff4369&');
+        url('https://cdn.discordapp.com/attachments/1377796062223269998/1434322411817533481/IMG_3574.jpg');
     background-size: cover;
     background-position: center;
     background-blend-mode: multiply;
@@ -393,9 +393,10 @@ footer {
 .web-icon, .spider-icon-small {
     width: 30px;
     height: 30px;
-    filter: drop-shadow(0 0 10px rgba(196, 30, 58, 0.6));
+    filter: drop-shadow(0 0 10px rgba(196, 30, 58, 0.6)) brightness(1.2);
     background: transparent;
-    mix-blend-mode: screen;
+    mix-blend-mode: lighten;
+    image-rendering: crisp-edges;
 }
 
 @keyframes resetBlink {
