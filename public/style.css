@@ -22,37 +22,15 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: 
-        linear-gradient(135deg, rgba(13, 13, 13, 0.7) 0%, rgba(13, 13, 13, 0.85) 100%),
-        url('https://cdn.discordapp.com/attachments/1377796062223269998/1434322411817533481/IMG_3574.jpg');
+    background: url('https://cdn.discordapp.com/attachments/1377796062223269998/1434322411817533481/IMG_3574.jpg');
     background-size: cover;
     background-position: center;
-    background-blend-mode: multiply;
     z-index: -1;
 }
 
-
-
 /* Teia de aranha animada no fundo */
 .web-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(255, 255, 255, 0.03) 50px, rgba(255, 255, 255, 0.03) 51px),
-        repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255, 255, 255, 0.03) 50px, rgba(255, 255, 255, 0.03) 51px),
-        repeating-linear-gradient(45deg, transparent, transparent 70px, rgba(196, 30, 58, 0.05) 70px, rgba(196, 30, 58, 0.05) 71px),
-        repeating-linear-gradient(-45deg, transparent, transparent 70px, rgba(0, 102, 204, 0.05) 70px, rgba(0, 102, 204, 0.05) 71px);
-    pointer-events: none;
-    z-index: 0;
-    animation: webPulse 4s ease-in-out infinite;
-}
-
-@keyframes webPulse {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
+    display: none;
 }
 
 header {
