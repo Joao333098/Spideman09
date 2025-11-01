@@ -1,0 +1,55 @@
+Crie o design de um site moderno e tecnológico chamado “MIRAGEM STOCK”, inspirado no universo do Homem-Aranha, sem mostrar o personagem, mas com ícones e símbolos de aranhas, teias e temas “spider-tech”.
+
+O visual deve ser urbano, escuro e brilhante, como um painel digital de um herói noturno.
+
+🎨 Estilo e atmosfera
+	•	Tema: tecnológico, urbano e misterioso.
+	•	Fundo: gradiente escuro entre preto azulado (#000410) e azul elétrico escuro (#0A0F25).
+	•	Adicione textura leve de teia (em opacidade 10–15%) espalhada pelo fundo.
+	•	Elementos de luz e sombra lembrando neon de Nova York à noite.
+	•	Use glows vermelhos e azuis para criar contraste heroico.
+
+🧩 Ícones e símbolos de aranha
+
+Use ícones vetoriais de sites como:
+	•	🕸️ Flaticon
+	•	🕷️ Icons8
+	•	🌐 Noun Project
+
+🔎 Pesquise por termos como:
+	•	“Spider”
+	•	“Web”
+	•	“Spider tech”
+	•	“Spider symbol”
+	•	“Web icon neon”
+	•	“Spider vector minimal”
+
+Use ícones simples e estilizados — nada realista — com linhas finas brancas ou vermelhas, no estilo minimalista-futurista.
+
+🕸️ Elementos visuais sugeridos
+	•	Um símbolo de teia pequeno no topo, ao lado do nome “MIRAGEM STOCK”.
+	•	Pequenas teias vetoriais nos cantos da tela (superior esquerdo e inferior direito).
+	•	Ícones de aranhas tecnológicas nos botões (ex: 🕷️ no botão “Adicionar item”).
+	•	Barras e divisores com linhas que lembram teias, finas e luminosas.
+
+💬 Layout
+	•	Título: “🕸️ MIRAGEM STOCK” em fonte futurista, com gradiente vermelho→azul e sombra brilhante.
+	•	Botão principal:
+	•	Texto: “+ ADICIONAR ITEM”
+	•	Fundo preto translúcido, borda vermelha neon, ícone 🕷️ à esquerda.
+	•	Texto central: “Nenhum item no estoque. Adicione um item!”
+	•	Cor azul neon (#1E90FF), centralizado, com efeito de brilho.
+	•	Rodapé:
+	•	Caixa translúcida com borda vermelha, texto branco e ícone 🕸️ ao lado de “RESET ÀS 11:00”.
+
+✨ Animações e detalhes
+	•	Hover nos botões: brilho pulsante em vermelho e azul.
+	•	Título com efeito de digitação ou luz passando sobre as letras.
+	•	Teias animadas levemente ao fundo (SVGs com movimento sutil).
+	•	Ícones piscam com brilho quando interagidos.
+
+💡 Sensação final
+
+O site deve parecer um painel de controle secreto do universo Spider, com estética digital, energia heróica e visual cinematográfico.
+
+Deve transmitir tecnologia, ação e mistério, com ícones e símbolos de aranhas estilizados, sem mostrar o herói.
