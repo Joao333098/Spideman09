@@ -136,6 +136,12 @@ header {
     height: 80px;
     object-fit: contain;
     filter: drop-shadow(0 0 10px rgba(255, 30, 30, 0.5));
+    transition: all 0.3s ease;
+}
+
+.stock-item:hover .item-icon img {
+    filter: drop-shadow(0 0 20px rgba(30, 144, 255, 0.8));
+    transform: scale(1.1);
 }
 
 @keyframes pulse {
