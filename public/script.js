@@ -262,3 +262,61 @@ window.onclick = function(event) {
         closeModal();
     }
 }
+
+async function saveAsImage() {
+    const container = document.getElementById('stockContainer');
+    const header = document.querySelector('header');
+    const footer = document.querySelector('footer');
+    
+    if (!window.html2canvas) {
+        alert('Erro ao carregar biblioteca de captura. Recarregue a página.');
+        return;
+    }
+    
+    const captureElement = document.createElement('div');
+    captureElement.style.position = 'absolute';
+    captureElement.style.left = '-9999px';
+    captureElement.style.background = 'linear-gradient(135deg, rgba(196, 30, 58, 0.9) 0%, rgba(0, 102, 204, 0.9) 50%, rgba(26, 26, 26, 0.95) 100%)';
+    captureElement.style.padding = '2rem';
+    captureElement.style.borderRadius = '15px';
+    
+    const title = document.createElement('h1');
+    title.textContent = 'MIRAGEM STOCK';
+    title.style.cssText = `
+        font-family: 'Black Ops One', cursive;
+        font-size: 3rem;
+        text-align: center;
+        color: #FF0000;
+        text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000;
+        margin-bottom: 2rem;
+        letter-spacing: 8px;
+    `;
+    
+    captureElement.appendChild(title);
+    captureElement.appendChild(container.cloneNode(true));
+    
+    document.body.appendChild(captureElement);
+    
+    try {
+        const canvas = await html2canvas(captureElement, {
+            backgroundColor: '#0d0d0d',
+            scale: 2,
+            logging: false,
+            useCORS: true
+        });
+        
+        const link = document.createElement('a');
+        const timestamp = new Date().toISOString().split('T')[0];
+        link.download = `miragem-stock-${timestamp}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        
+        document.body.removeChild(captureElement);
+        
+        alert('✅ Imagem salva com sucesso!');
+    } catch (error) {
+        console.error('Erro ao gerar imagem:', error);
+        alert('❌ Erro ao salvar imagem. Tente novamente.');
+        document.body.removeChild(captureElement);
+    }
+}

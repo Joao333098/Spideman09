@@ -17,10 +17,15 @@
             <h1 class="main-title">MIRAGEM STOCK</h1>
             <img src="https://i.imgur.com/9xQfZhN.png" alt="Spider" class="spider-icon right">
         </div>
-        <button class="add-btn" onclick="openModal()">
-            <img src="https://i.imgur.com/kF8p0zX.png" alt="Web" class="btn-icon">
-            ADICIONAR ITEM
-        </button>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 1.5rem;">
+            <button class="add-btn" onclick="openModal()">
+                <img src="https://i.imgur.com/kF8p0zX.png" alt="Web" class="btn-icon">
+                ADICIONAR ITEM
+            </button>
+            <button class="save-image-btn" onclick="saveAsImage()">
+                📸 SALVAR COMO IMAGEM
+            </button>
+        </div>
     </header>
 
     <main class="stock-container" id="stockContainer">
@@ -89,6 +94,7 @@
         </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

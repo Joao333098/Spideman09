@@ -197,6 +197,28 @@ header {
     border-color: #0066cc;
 }
 
+.save-image-btn {
+    padding: 0.8rem 2rem;
+    background: linear-gradient(135deg, rgba(0, 102, 204, 0.3), rgba(196, 30, 58, 0.3));
+    border: 2px solid #0066cc;
+    color: #FFFFFF;
+    font-family: 'Russo One', 'Bebas Neue', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 102, 204, 0.4);
+    letter-spacing: 2px;
+}
+
+.save-image-btn:hover {
+    background: linear-gradient(135deg, #0066cc, #c41e3a);
+    box-shadow: 0 0 30px rgba(0, 102, 204, 0.8), 0 0 50px rgba(196, 30, 58, 0.6);
+    transform: translateY(-2px) scale(1.05);
+    border-color: #c41e3a;
+}
+
 .stock-container {
     max-width: 1400px;
     margin: 0 auto;
@@ -206,6 +228,14 @@ header {
     gap: 2rem;
     position: relative;
     z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .stock-container {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1.5rem;
+    }
 }
 
 .stock-item {
@@ -591,8 +621,50 @@ footer {
         letter-spacing: 4px;
     }
     
-    .stock-container {
-        grid-template-columns: 1fr;
-        padding: 1rem;
+    header {
+        padding: 2rem 1rem;
+    }
+    
+    .title-container {
+        gap: 1rem;
+    }
+    
+    .spider-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .add-btn {
+        font-size: 0.9rem;
+        padding: 0.6rem 1.5rem;
+    }
+    
+    .stock-item {
+        padding: 1.5rem;
+    }
+    
+    .item-icon img {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .item-content {
+        font-size: 1.1rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .item-arrow {
+        display: none;
+    }
+    
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+        margin: 10% auto;
+    }
+    
+    #modalTitle {
+        font-size: 1.5rem;
     }
 }
