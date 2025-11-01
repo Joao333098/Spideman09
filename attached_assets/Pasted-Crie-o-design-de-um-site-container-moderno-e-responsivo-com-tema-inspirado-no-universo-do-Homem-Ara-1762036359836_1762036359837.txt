@@ -1,0 +1,74 @@
+Crie o design de um site container moderno e responsivo, com tema inspirado no universo do Homem-Aranha, sem usar imagens diretas do personagem.
+
+O layout será um painel de estoque (stock list) com containers que exibem ícones, nomes e preços, lembrando um painel digital de seleção de itens, com estética de herói urbano e tecnologia de ponta.
+
+🎨 Estilo e atmosfera
+	•	Tema: urbano noturno, inspirado em Nova York à noite, com estética de tecnologia e ação.
+	•	Fundo: degradê do preto azulado (#010409) até azul profundo (#0A0F25), com uma textura leve de teias brilhando discretamente em opacidade baixa.
+	•	Containers: blocos com bordas vermelhas neon (#FF1E1E), interior preto fosco, brilho azul elétrico suave (#1E90FF) e leve transparência de vidro (efeito frosted glass).
+	•	Efeitos de hover:
+	•	O container pulsa com um brilho vermelho suave, como um sensor-aranha ativando.
+	•	As bordas brilham e pequenas partículas azuis aparecem por 1 segundo.
+	•	Cores principais: vermelho (#E50914), azul neon (#1E90FF), preto (#0B0C10), branco (#FFFFFF).
+	•	Animações: suaves e dinâmicas, com microtransições de brilho e leve sombra que se move conforme o mouse.
+
+💬 Tipografia
+	•	Fonte principal: Orbitron (futurista e limpa).
+	•	Fonte secundária: Rajdhani (para subtítulos e valores).
+	•	Títulos em maiúsculas, espaçados, com efeito de luz vermelha suave.
+	•	Textos em branco, preços em vermelho neon.
+
+🧱 Estrutura visual
+
+TOPO
+	•	Banner ou título central com aparência metálica e brilho azul:
+
+***# 🕸️ MIRAGEM STOCK***
+
+
+	•	Pode ter um efeito de typing animation no texto, como se estivesse sendo digitado num painel de herói.
+
+CONTAINERS DE ITENS
+	•	Cada container tem formato retangular com bordas arredondadas.
+	•	Estrutura interna:
+	•	Ícone minimalista (emoji ou ícone vetorial luminoso).
+	•	Nome do item.
+	•	Seta → (representando uma transação ou troca).
+	•	Valor com ícone 💰.
+	•	Exemplo visual:
+
+*💥 Rocket-Rocket → 💰5K  
+🔥 Spin-Spin → 💰7.5K  
+⚡ Blade-Blade → 💰30K  
+💣 Bomb-Bomb → 💰80K  
+☁️ Smoke-Smoke → 💰100K  
+💘 Love-Love → 💰1.3M  
+🔥 Phoenix-Phoenix → 💰1.8M*
+
+
+	•	Cada item pode ter uma microanimação diferente (ex: o ícone gira levemente, o valor brilha por 1 segundo).
+
+RODAPÉ
+	•	Barra inferior com aviso e relógio digital:
+
+***# RESET ÀS 11:00 🕓***
+
+
+	•	Efeito: luz piscando como se fosse uma notificação do sistema.
+
+💡 Extras que deixam lindo
+	•	Pequenas teias animadas em SVG nos cantos da tela.
+	•	Brilho suave azul descendo como luz urbana refletida.
+	•	Som opcional de “web shoot” ao clicar (se for interativo).
+	•	Ícones com leve sombra e brilho interno vermelho, simulando energia.
+	•	Transição entre páginas com um efeito de teia se abrindo ou puxando.
+
+🧠 Sensação geral
+	•	Um painel elegante, moderno e misterioso.
+	•	Como se fosse o dashboard secreto do Peter Parker pra monitorar itens, energias e missões.
+	•	Mistura de tecnologia, mistério e ação — mas com um visual limpo e estiloso, sem poluição visual.
+
+⸻
+
+💥✨ Resultado desejado:
+Um site visualmente deslumbrante, com estética de herói moderno, sem mostrar o Homem-Aranha, mas com toda a energia, luz e carisma do universo dele — algo que faz o usuário sentir que está num quartel-general de herói em Nova York 🕷️🌃
