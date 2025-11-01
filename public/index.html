@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕸️ MIRAGEM STOCK</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="web-overlay"></div>
+    
+    <header>
+        <h1 class="main-title typing-animation">🕸️ MIRAGEM STOCK</h1>
+        <button class="add-btn" onclick="openModal()">+ ADICIONAR ITEM</button>
+    </header>
+
+    <main class="stock-container" id="stockContainer">
+        <!-- Items will be loaded here -->
+    </main>
+
+    <footer>
+        <div class="reset-info">
+            <span>RESET ÀS <span id="resetTimeDisplay">11:00</span> 🕓</span>
+            <button class="edit-time-btn" onclick="editResetTime()">✏️</button>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">ADICIONAR ITEM</h2>
+            <form id="itemForm" onsubmit="saveItem(event)">
+                <input type="hidden" id="itemId">
+                
+                <div class="form-group">
+                    <label>ÍCONE (Emoji ou URL da Imagem)</label>
+                    <input type="text" id="itemIcon" placeholder="💥 ou https://..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>NOME DO ITEM</label>
+                    <input type="text" id="itemName" placeholder="Rocket-Rocket" required>
+                </div>
+
+                <div class="form-group">
+                    <label>PREÇO</label>
+                    <input type="text" id="itemPrice" placeholder="5K, 1.5M, etc." required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-btn">SALVAR</button>
+                    <button type="button" class="cancel-btn" onclick="closeModal()">CANCELAR</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
